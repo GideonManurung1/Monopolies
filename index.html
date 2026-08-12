@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monosociety Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">M</div>
+        <div>
+          <h1>Monosociety Online</h1>
+          <p>Multiplayer Monopoly dengan Player 1, Player 2, dan Spectator.</p>
+        </div>
+      </div>
+      <div class="mascot-card" id="mascotCard" aria-label="Mascot wajah jelek">
+        <div class="mascot-ugly" aria-hidden="true">
+          <div class="face-shell">
+            <span class="eye left"></span>
+            <span class="eye right"></span>
+            <span class="nose"></span>
+            <span class="mouth"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="join-section">
+        <form id="joinForm" class="join-form">
+          <h2>Masuk ke permainan</h2>
+          <label>Nama Pemain</label>
+          <input id="playerName" placeholder="Nama Anda" required />
+          <label>Peran</label>
+          <select id="roleSelect">
+            <option value="player1">Pemain 1</option>
+            <option value="player2">Pemain 2</option>
+            <option value="spectator">Spectator</option>
+          </select>
+          <label>Token</label>
+          <select id="tokenSelect"></select>
+          <label>Warna Token</label>
+          <select id="colorSelect"></select>
+          <button type="submit">Bergabung</button>
+          <div class="form-note">Pemain 1 dan 2 bisa bermain, Spectator hanya melihat.</div>
+        </form>
+      </section>
+
+      <section class="game-layout hidden" id="gameLayout">
+        <div class="left-panel">
+          <div class="board-panel">
+            <h2>Lapangan</h2>
+            <div class="board" id="board"></div>
+          </div>
+          <div class="info-panel">
+            <div class="status-box" id="statusBox"></div>
+            <div class="dice-area" id="diceArea">
+              <div class="dice" id="diceDisplay">-</div>
+              <button id="rollButton" class="dice-button">Lempar Dadu</button>
+            </div>
+            <div class="event-log" id="eventLog">
+              <h3>Progress Game</h3>
+              <div id="history"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-panel">
+          <div class="players-panel" id="playersPanel"></div>
+          <div class="cards-panel">
+            <div class="card-slot" id="cardSlot">
+              <h3>Kartu Aktif</h3>
+              <p id="cardMessage">Tunggu giliran dan hentikan pada Tantangan atau Studi Kasus.</p>
+            </div>
+            <div class="money-animation" id="moneyAnimation"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
